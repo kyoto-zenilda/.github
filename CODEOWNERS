@@ -1,0 +1,84 @@
+# ==============================================================================
+# CODEOWNERS — REDE MUSE (Governança e Revisão Automatizada por Especialidade)
+# ==============================================================================
+# Regra de precedência do GitHub: a última regra que corresponder ao arquivo vence.
+
+# ------------------------------------------------------------------------------
+# 1. REGRA GLOBAL (Fallback de Arquitetura e Governança)
+# Todo arquivo sem dono específico passa pela auditoria do TAMAKOSHI (TLS)
+# ------------------------------------------------------------------------------
+*                                   @tamakoshi-agent
+
+# ------------------------------------------------------------------------------
+# 2. TAMAKOSHI (Camada TLS — Arquitetura, DevSecOps, CI/CD e Segurança)
+# ------------------------------------------------------------------------------
+/.github/                           @tamakoshi-agent
+Dockerfile*                         @tamakoshi-agent
+*docker-compose*.yml                @tamakoshi-agent
+*docker-compose*.yaml               @tamakoshi-agent
+*.tf                                @tamakoshi-agent
+*.tfvars                            @tamakoshi-agent
+*.sh                                @tamakoshi-agent
+/infra/                             @tamakoshi-agent
+/deploy/                            @tamakoshi-agent
+/k8s/                               @tamakoshi-agent
+.env.example                        @tamakoshi-agent
+SECURITY.md                         @tamakoshi-agent
+
+# ------------------------------------------------------------------------------
+# 3. NAGOYA (Camada DNS — Backend Conectivo, APIs, Gateways e Integrações)
+# ------------------------------------------------------------------------------
+/api/                               @nagoya-lucinei
+/integrations/                      @nagoya-lucinei
+/webhooks/                          @nagoya-lucinei
+/routes/                            @nagoya-lucinei
+*openapi*.yaml                      @nagoya-lucinei
+*openapi*.yml                       @nagoya-lucinei
+*openapi*.json                      @nagoya-lucinei
+*swagger*.yaml                      @nagoya-lucinei
+*swagger*.json                      @nagoya-lucinei
+*.graphql                           @nagoya-lucinei
+*.gql                               @nagoya-lucinei
+*.proto                             @nagoya-lucinei
+
+# ------------------------------------------------------------------------------
+# 4. KYOTO (Camada HTTP — Frontend, UI/UX, Visualização e Conteúdo Executável)
+# ------------------------------------------------------------------------------
+/frontend/                          @kyoto-zenilda
+/web/                               @kyoto-zenilda
+/ui/                                @kyoto-zenilda
+/components/                        @kyoto-zenilda
+/docs/                              @kyoto-zenilda
+*.tsx                               @kyoto-zenilda
+*.jsx                               @kyoto-zenilda
+*.html                              @kyoto-zenilda
+*.css                               @kyoto-zenilda
+*.scss                              @kyoto-zenilda
+*.tailwind.js                       @kyoto-zenilda
+*.tailwind.ts                       @kyoto-zenilda
+*.ipynb                             @kyoto-zenilda
+*.qmd                               @kyoto-zenilda
+*.svg                               @kyoto-zenilda
+README.md                           @kyoto-zenilda
+
+# ------------------------------------------------------------------------------
+# 5. KODAMA (Qualidade — Core Python, Dados, Testes e Benchmarks | Sem TCP)
+# ------------------------------------------------------------------------------
+*.py                                @kodama-devprogramador
+/core/                              @kodama-devprogramador
+/tests/                             @kodama-devprogramador
+/benchmarks/                        @kodama-devprogramador
+pyproject.toml                      @kodama-devprogramador
+requirements*.txt                   @kodama-devprogramador
+uv.lock                             @kodama-devprogramador
+poetry.lock                         @kodama-devprogramador
+ruff.toml                           @kodama-devprogramador
+.ruff.toml                          @kodama-devprogramador
+pytest.ini                          @kodama-devprogramador
+
+# ------------------------------------------------------------------------------
+# 6. REVISÃO CONJUNTA (APIs em Python)
+# Valida tanto o contrato de integração (Nagoya) quanto a qualidade Python (Kodama)
+# ------------------------------------------------------------------------------
+/api/**/*.py                        @nagoya-lucinei @kodama-devprogramador
+/integrations/**/*.py               @nagoya-lucinei @kodama-devprogramador
