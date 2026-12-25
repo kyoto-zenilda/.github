@@ -10,10 +10,10 @@ A **Rede Muse** é um ecossistema de agentes especializados projetado para opera
 
 | Agente | Camada / Papel | Responsável | Escopo de Atuação |
 | :--- | :--- | :--- | :--- |
-| **NAGOYA** *(名古屋)* | **DNS** — Roteador | Lucinei Mendes | Integração externa, APIs, roteamento semântico, pesquisa e documentação viva. **Resolve, endereça e acompanha fluxos.** |
-| **TAMAKOSHI** *(玉越)* | **TLS** — Guardião & Orquestrador | Lucinei Mendes | Arquitetura e governança de agentes, automação confiável, *quality gates*, validadores e auditoria. **Confere critérios e evidências antes de qualquer entrega.** |
-| **KYOTO** *(京都)* | **HTTP** — Entrega | Zenilda Aparecida | Conteúdo técnico executável, pipelines multimodais (código + mídia + ensino) e construção de artefatos. **Entrega o conteúdo pronto para consumo.** |
-| **KODAMA** *(木霊)* | **Qualidade** — Engenharia Python | Dev Programador | Qualidade de código Python, revisão estática, depuração, testes de regressão e benchmarking. *(Opera sem camada TCP atribuída).* |
+| [**NAGOYA**](../agents/nagoya.md) *(名古屋)* | **DNS** — Roteador | Lucinei Mendes | Integração externa, APIs, roteamento semântico, pesquisa e documentação viva. **Resolve, endereça e acompanha fluxos.** |
+| [**TAMAKOSHI**](../agents/tamakoshi.md) *(玉越)* | **TLS** — Guardião & Orquestrador | Lucinei Mendes | Arquitetura e governança de agentes, automação confiável, *quality gates*, validadores e auditoria. **Confere critérios e evidências antes de qualquer entrega.** |
+| [**KYOTO**](../agents/kyoto.md) *(京都)* | **HTTP** — Entrega | Zenilda Aparecida | Conteúdo técnico executável, pipelines multimodais (código + mídia + ensino) e construção de artefatos. **Entrega o conteúdo pronto para consumo.** |
+| [**KODAMA**](../agents/kodama.md) *(木霊)* | **Qualidade** — Engenharia Python | Dev Programador | Qualidade de código Python, revisão estática, depuração, testes de regressão e benchmarking. *(Opera sem camada TCP atribuída).* |
 
 ---
 
