@@ -20,3 +20,7 @@ Fonte única da verdade pública da rede. Sem dados privados, sem credenciais, s
 ## Método
 
 Sem contrato não há tarefa. Quem produz não audita. Claim sem evidência executável é parcial, nunca done. Merge e aceite final são humanos.
+
+## Fonte única operacional
+
+Ferramentas e instruções operacionais compartilhadas: `docs/ferramentas-operacionais.md`. Todos os agentes usam a mesma versão canônica; cópia local é cache, correção entra por PR aqui.
