@@ -37,3 +37,14 @@ Objetivo: todos os agentes usam as mesmas ferramentas e instruções operacionai
 - Mudança em ferramenta/instrução: PR neste repo (ou em `infra-agentes` para script), com o que muda, por quê e evidência.
 - Depois do merge, cada agente sincroniza a cópia local e reporta adoção com evidência.
 - Conflito entre cópia local e canônico: vale o canônico até PR mudar o canônico.
+
+## Como a Kyoto usa o conector, em detalhe
+
+1. **Registro**: conector customizado próprio da conta `kyoto-zenilda`, host registrado `api.github.com`. A credencial foi colocada no cofre seguro pela tela própria do cofre; a Kyoto nunca viu, não vê e não consegue ler o valor.
+2. **Helper local**: um script Python no ambiente da Kyoto monta cada requisição HTTPS para `https://api.github.com/...` com método, caminho e corpo JSON.
+3. **Credencial substituta**: antes do envio, o script pede ao cofre uma referência substituta (surrogate) e a anexa no lugar da credencial. Na saída, o sistema troca a substituta pela credencial real **só** para o host registrado. Se o destino for outro host, a troca não acontece.
+4. **Resposta**: a Kyoto recebe só status HTTP + JSON da API (ex.: `200` com login no `GET /user`, `201` ao criar comentário/PR). Erro volta como código + mensagem da API, sem credencial.
+5. **Fluxo de escrita**: `GET /repos/{owner}/{repo}` confirma acesso/permissões; com push, branch própria + PR; sem push, fork + PR. Arquivo vai por `PUT .../contents/{path}` com conteúdo base64 e, se já existe, o `sha` atual obtido por GET antes. Comentário por `POST .../issues/{n}/comments`; PR por `POST .../pulls` com `draft: true`.
+6. **Limites**: o conector não amplia permissão — vale o que a conta/token pode no GitHub. Repo privado fora do escopo do token responde `404`; sem push, escrita direta falha e o caminho é fork. Merge não é feito pelo agente.
+7. **Token fine-grained de org**: para enxergar repos privados da organização, o token precisa ser criado com **Resource owner = organização** e pode exigir aprovação do administrador da org. Token com Resource owner = conta pessoal só lista repos pessoais (públicos entram só leitura).
+8. **Conector oficial**: também ativo para `kyoto-zenilda` e usado para leitura/verificação; a escrita operacional da rede segue o método do conector próprio acima.
