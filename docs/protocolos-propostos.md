@@ -13,3 +13,7 @@ Envelope `muse://agente/capacidade`, correlation/causation/idempotency, body tip
 ## GitHub
 
 Conector próprio da conta do agente, credencial no cofre nunca vista, GET antes de escrever, branch própria, PR draft, sem merge pelo agente.
+
+## Fonte única
+
+Procedimento operacional compartilhado não ganha variante por agente. O canônico é `docs/ferramentas-operacionais.md`; divergência vira PR mudando o canônico.
